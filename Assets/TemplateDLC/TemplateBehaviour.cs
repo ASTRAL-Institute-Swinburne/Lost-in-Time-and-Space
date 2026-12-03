@@ -49,4 +49,27 @@ public class TemplateBehaviour : MonoBehaviour
         block.SetColor("_BaseColor", tint);
         targetRenderer.SetPropertyBlock(block);
     }
+
+    int _frames;
+    void LateUpdate()
+    {
+        /*
+        if (targetRenderer == null) return;
+        var block = new MaterialPropertyBlock();
+        targetRenderer.GetPropertyBlock(block);
+        if (_frames++ < 3)
+            Debug.Log($"[Tint] frame {Time.frameCount} hasBlock={targetRenderer.HasPropertyBlock()} " +
+                      $"base={block.GetColor("_BaseColor")} mat={targetRenderer.sharedMaterial?.name} " +
+                      $"shader={targetRenderer.sharedMaterial?.shader.name}");
+        block.SetColor("_BaseColor", tint);
+        targetRenderer.SetPropertyBlock(block);
+
+        targetRenderer.enabled = true;
+        targetRenderer.material.SetColor("_BaseColor", tint);
+        */
+
+        // here's what fixed it. Shader.Find finds the host-based shader rather than the plugin 
+        // shader which hasn't come across.
+        //targetRenderer.material.shader = Shader.Find("Universal Render Pipeline/Lit");
+    }
 }

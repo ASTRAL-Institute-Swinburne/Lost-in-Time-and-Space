@@ -93,9 +93,9 @@ MonoBehaviour:
       - m_Id: 94f5708224794c446be94f3a2af7445e
         m_Value: <undefined>
       - m_Id: 9f21ecac11815244da2a96c01c77ff43
-        m_Value: '[UnityEngine.AddressableAssets.Addressables.BuildPath]/[BuildTarget]'
+        m_Value: C:/Users/dbarnes/Desktop/DLCoutput\com.example.template\addressables\StandaloneWindows64
       - m_Id: de1bad8d4d847b6419b6dbb8009539a2
-        m_Value: '{UnityEngine.AddressableAssets.Addressables.RuntimePath}/[BuildTarget]'
+        m_Value: '{UnityEngine.Application.persistentDataPath}/DLC/com.example.template/addressables/StandaloneWindows64'
     m_ProfileEntryNames:
     - m_Id: 5489b86ba0062a34babcd6deca7f535f
       m_Name: BuildTarget
