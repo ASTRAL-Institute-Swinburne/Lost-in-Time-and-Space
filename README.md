@@ -1,4 +1,5 @@
-# SVUTemplateDLC
+# Lost in Time and Space
+## Guide for Connecting the Plugin to the SVU
 
 A starting point for writing a downloadable content (DLC) plugin for the Swinburne Virtual Universe (SVU) software.
 
@@ -12,7 +13,7 @@ This repository contains one working plugin, **TemplateDLC**, and the editor too
 
 ---
 
-## Requirements
+### Requirements
 
 - **The same Unity version as the SVU host.** The host rejects packages built with any other version. The project is set up for **Unity 6000.4.12f1**; check with the SVU team if the host has moved on.
 - URP 17 and Addressables 2.x, both already included.
@@ -20,7 +21,7 @@ This repository contains one working plugin, **TemplateDLC**, and the editor too
 
 ---
 
-## Quick start
+### Quick start
 
 1. **Fork then clone the repository and open it in Unity.**
 2. **Set up your plugin: SVU DLC ▸ Plugin Settings….**
@@ -36,7 +37,7 @@ This repository contains one working plugin, **TemplateDLC**, and the editor too
 
 ---
 
-## The SVU DLC menu
+### The SVU DLC menu
 
 | Item | What it does |
 |---|---|
@@ -47,7 +48,7 @@ This repository contains one working plugin, **TemplateDLC**, and the editor too
 
 ---
 
-## Project layout
+### Project layout
 
 ```
 Assets/
@@ -68,7 +69,7 @@ Everything in the plugin folder compiles into one assembly, `TemplateDLC.dll`, w
 
 ---
 
-## Building your content
+### Building your content
 
 `TemplateScene` has two root GameObjects:
 
@@ -85,7 +86,7 @@ These components can't go under `TemplateContent`, because the host owns them. C
 - AudioListener
 - post-processing Volume
 
-### Lighting
+#### Lighting
 
 On the wall, each plugin is lit only by its own lights: the host's lights don't reach it, and its lights don't reach the host or other plugins.
 
@@ -101,7 +102,7 @@ On the wall, each plugin is lit only by its own lights: the host's lights don't 
   DLCFramework.DLCLightingScope.Apply(newObject, context.LightingLayer);
   ```
 
-### Your scripts
+#### Your scripts
 
 **Write ordinary MonoBehaviours.** There's no base class and no interface to implement.
 
@@ -131,7 +132,7 @@ This only applies to fields on *your* scripts. Unity's own components (MeshRende
 
 **The `DLCIdentity` component.** Check Content adds a small `DLCIdentity` component to some GameObjects. Its ID is how the host matches your scripts back to their GameObjects, so leave it alone. Duplicating GameObjects is fine; duplicate IDs are repaired automatically.
 
-### Running on a cluster
+#### Running on a cluster
 
 The wall is driven by several PCs, and every one of them runs your plugin. Anything that depends on per-machine timing or randomness will drift apart across the screens.
 
@@ -139,7 +140,7 @@ Drive shared state through settables (see [Web UI](#web-ui-settables)). The mast
 
 ---
 
-## The plugin class
+### The plugin class
 
 `TemplateDLC.cs` is the entry point. The host finds it by reflection, so it must be the **only public class implementing `IDLCPlugin`** in the assembly. It has three hooks, marked `[1]`, `[2]` and `[3]` in the code:
 
@@ -149,7 +150,7 @@ Drive shared state through settables (see [Web UI](#web-ui-settables)). The mast
 
 The class's `Id` and `Version` must match `manifest.json`. Plugin Settings keeps them in step, so change them there rather than in code.
 
-### Web UI settables
+#### Web UI settables
 
 Each plugin gets a tab in the SVU web interface. Uncomment the `_params["scale"] = …` line in `OnLoaded` to add a Scale slider. `ApplyParams()` already applies it.
 
@@ -168,7 +169,7 @@ Because every node goes through the same code path, the wall stays consistent.
 
 ---
 
-## Plugin settings
+### Plugin settings
 
 **SVU DLC ▸ Plugin Settings…** is the one place to edit the plugin's identity. It writes `manifest.json`, the file the host reads, and updates the plugin class's `Id` and `Version` to match.
 
@@ -190,7 +191,7 @@ You can rename at any time, not just the first time, but **commit to git first**
 
 ---
 
-## Building and exporting
+### Building and exporting
 
 **Build and Export…** runs Check Content, then the Addressables build, and assembles the package. By default it goes in `DLCOutput/`, next to this project folder; you can change that in the window. The window also checks that `manifest.json` and the plugin class agree before it lets you export.
 
@@ -205,7 +206,7 @@ Export once per platform the wall runs on. Switch the build target in **File ▸
 
 ---
 
-## Troubleshooting
+### Troubleshooting
 
 **The cube isn't orange on the wall.** `TemplateBehaviour` tints it in `Start` using two wired fields, so the colour tells you what failed:
 
