@@ -1,5 +1,5 @@
 {
-    "name": "TemplateDLC",
+    "name": "LostinTimeandSpaceDLC",
     "rootNamespace": "",
     "references": [ "Unity.ugui" ],
     "includePlatforms": [],

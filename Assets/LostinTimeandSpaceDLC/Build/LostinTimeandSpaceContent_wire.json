@@ -1,14 +1,14 @@
 {
-    "prefabAddress": "TemplateContent",
+    "prefabAddress": "LostinTimeandSpaceContent",
     "builderVersion": "1.2",
-    "builtAt": "2026-12-03T03:31:33.2516988Z",
+    "builtAt": "2026-12-10T05:48:42.2425564Z",
     "entries": [
         {
             "wireId": "a2e0d5d1",
-            "goPath": "TemplateContent",
+            "goPath": "LostinTimeandSpaceContent",
             "components": [
                 {
-                    "typeName": "TemplateBehaviour",
+                    "typeName": "LostinTimeandSpaceBehaviour",
                     "fields": [
                         {
                             "fieldName": "tint",

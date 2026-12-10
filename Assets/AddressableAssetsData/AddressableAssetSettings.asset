@@ -61,8 +61,8 @@ MonoBehaviour:
   m_BuildAddressablesWithPlayerBuild: 0
   m_overridePlayerVersion: '[UnityEditor.PlayerSettings.bundleVersion]'
   m_GroupAssets:
-  - {fileID: 11400000, guid: 48753fdc691d04fffadf8ac536d20bc3, type: 2}
   - {fileID: 11400000, guid: 9915366d87f86ca4fa987c763ce24439, type: 2}
+  - {fileID: 11400000, guid: 3ccf8abac61208a48b97ae8f87d18de8, type: 2}
   m_BuildSettings:
     m_LogResourceManagerExceptions: 1
     m_BundleBuildPath: Temp/com.unity.addressables/AssetBundles

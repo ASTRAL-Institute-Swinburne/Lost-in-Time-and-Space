@@ -1,0 +1,15 @@
+{
+    "id": "au.edu.swinburne.lostintimeandspace",
+    "name": "Lost in Time and Space",
+    "version": "1.0.0",
+    "unityVersion": "6000.4.12f1",
+    "frameworkVersion": "1.0.0",
+    "author": "Tristan Than",
+    "description": "The Lost in Time and Space escape room minigame for interactive educational outreach programs and presentations.",
+    "hasCode": true,
+    "hasAssets": true,
+    "assemblyName": "LostinTimeandSpaceDLC",
+    "dlcType": "3d",
+    "dependencies": [],
+    "autoHideInterface": true
+}

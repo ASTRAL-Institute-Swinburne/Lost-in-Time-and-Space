@@ -1,14 +1,14 @@
 // ============================================================
-//  TemplateDLC.cs  —  TemplateDLC
+//  LostinTimeandSpaceDLC.cs  —  LostinTimeandSpaceDLC
 // ============================================================
-//  The plugin's entry point. The host loads TemplateDLC.dll,
+//  The plugin's entry point. The host loads LostinTimeandSpaceDLC.dll,
 //  finds this class (it must be the ONLY public IDLCPlugin in
 //  the assembly), creates it and calls OnLoaded().
 //
 //  THREE HOOKS
 //  ───────────
 //  [1] INSTANTIATE — loads your content (everything under
-//      TemplateContent in TemplateScene) from the bundle.
+//      LostinTimeandSpaceContent in LostinTimeandSpaceScene) from the bundle.
 //      Required. Keep it.
 //  [2] WIRING      — by the time InstantiatePrefab() returns, the
 //      host has re-added every script in your content and restored
@@ -26,14 +26,14 @@ using System.Collections.Generic;
 using DLCFramework;
 using UnityEngine;
 
-public class TemplateDLC : IDLCPlugin, IDLCSyncable, svuSetterCallbackIF
+public class LostinTimeandSpaceDLC : IDLCPlugin, IDLCSyncable, svuSetterCallbackIF
 {
     // ── IDLCPlugin identity ───────────────────────────────────
-    public string Id      => "com.example.template";
+    public string Id      => "au.edu.swinburne.lostintimeandspace";
     public string Version => "1.0.0";
 
-    // Name of the content root in TemplateScene; also its bundle address.
-    const string ContentAddress = "TemplateContent";
+    // Name of the content root in LostinTimeandSpaceScene; also its bundle address.
+    const string ContentAddress = "LostinTimeandSpaceContent";
 
     // ── State ─────────────────────────────────────────────────
     IDLCContext _ctx;
@@ -70,14 +70,14 @@ public class TemplateDLC : IDLCPlugin, IDLCSyncable, svuSetterCallbackIF
         // Already complete: scripts are present and their fields
         // restored, and Awake/OnEnable have run. For example:
         //
-        //   var behaviour = _root.GetComponentInChildren<TemplateBehaviour>(true);
+        //   var behaviour = _root.GetComponentInChildren<LostinTimeandSpaceBehaviour>(true);
 
         // [3] WEB UI ───────────────────────────────────────────
         // [WEB-UI] Uncomment to add a "Scale" slider to this plugin's
         // tab in the web UI. ApplyParams() below already handles it.
         //
         // _params["scale"] = new svuSettable("scale", "Scale", 1.0f, 0.1f, 3.0f, 0.05f, this)
-        //                        .InGroup("Template");
+        //                        .InGroup("LostinTimeandSpace");
 
         ApplyParams();
         context.Log($"Loaded. instance='{context.InstanceId}'");

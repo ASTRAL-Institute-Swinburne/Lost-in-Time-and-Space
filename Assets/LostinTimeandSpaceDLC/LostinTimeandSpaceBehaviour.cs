@@ -1,12 +1,12 @@
 // ============================================================
-//  TemplateBehaviour.cs  —  TemplateDLC
+//  LostinTimeandSpaceBehaviour.cs  —  LostinTimeandSpaceDLC
 // ============================================================
-//  Example script on TemplateContent in TemplateScene. It exists to
+//  Example script on LostinTimeandSpaceContent in LostinTimeandSpaceScene. It exists to
 //  show — and let you check — that wiring works. Replace or delete it.
 //
 //  Write plugin scripts as ordinary MonoBehaviours and set them
 //  up in the Inspector as usual. They must live inside the
-//  TemplateDLC folder so they compile into TemplateDLC.dll.
+//  LostinTimeandSpaceDLC folder so they compile into LostinTimeandSpaceDLC.dll.
 //  The bundle build strips them from your content, and the host
 //  puts them back at load time with these fields restored:
 //
@@ -28,14 +28,14 @@
 
 using UnityEngine;
 
-public class TemplateBehaviour : MonoBehaviour
+public class LostinTimeandSpaceBehaviour : MonoBehaviour
 {
     // Default is deliberately different from the value set in the scene
     // (orange), so a failed value restore shows up as a white cube.
     [Tooltip("Colour applied to Target Renderer at start.")]
     public Color tint = Color.white;
 
-    [Tooltip("Renderer to tint. Assigned to Model under TemplateContent.")]
+    [Tooltip("Renderer to tint. Assigned to Model under LostinTimeandSpaceContent.")]
     public Renderer targetRenderer;
 
     void Start()
